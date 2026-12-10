@@ -7,23 +7,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: '#050507',
-        chalk: '#FFFFFF',
-        silver: '#A1A1AA',
-        line: 'rgba(255, 255, 255, 0.08)',
+        obsidian: '#09090B',
+        card: '#121215',
+        offwhite: '#F4F4F5',
+        slate: '#A1A1AA',
+        emerald: {
+          DEFAULT: '#10B981',
+          glow: 'rgba(16, 185, 129, 0.16)',
+        },
       },
       fontFamily: {
         sans: ["'Inter Variable'", "system-ui", "-apple-system", "sans-serif"],
-        display: ["'Inter Variable'", "system-ui", "-apple-system", "sans-serif"],
         serif: ["'Instrument Serif'", "Georgia", "serif"],
         mono: ["'Geist Mono Variable'", "monospace"],
-      },
-      letterSpacing: {
-        tighter: '-0.04em',
-        tight: '-0.025em',
-        micro: '0.14em',
       },
     },
   },
   plugins: [],
-}
+};
