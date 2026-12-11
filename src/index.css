@@ -1,6 +1,4 @@
 @import '@fontsource-variable/inter/index.css';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource-variable/geist-mono/index.css';
 
 @tailwind base;
@@ -9,21 +7,21 @@
 
 @layer base {
   :root {
-    --bg-obsidian: #09090B;
-    --bg-card: #121215;
-    --border-glass: rgba(255, 255, 255, 0.08);
-    --border-glass-hover: rgba(16, 185, 129, 0.35);
+    --bg-obsidian: #050505;
+    --bg-card: #0D0D10;
+    --border-glass: rgba(255, 255, 255, 0.09);
+    --border-glass-hover: rgba(255, 255, 255, 0.22);
     --text-primary: #F4F4F5;
     --text-muted: #A1A1AA;
-    --accent: #10B981;
+    --accent: #FFFFFF;
     --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
     background-color: var(--bg-obsidian);
     color: var(--text-primary);
-    font-family: 'Inter Variable', system-ui, -apple-system, sans-serif;
-    scroll-behavior: auto !important;
+    font-family: 'Inter', 'Inter Variable', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -38,45 +36,105 @@
     overflow-x: hidden;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Inter Variable', system-ui, sans-serif;
+  }
+
   ::selection {
-    background: rgba(16, 185, 129, 0.28);
-    color: #F4F4F5;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
   }
 }
 
-.font-serif-italic {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', 'Inter Variable', system-ui, sans-serif;
 }
 
 .font-mono-code {
-  font-family: 'Geist Mono Variable', monospace;
+  font-family: 'JetBrains Mono', 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
   font-feature-settings: 'calt' 1, 'liga' 1;
 }
 
-/* Elevated Dark Glass Card */
+/* Monochrome Matte Charcoal Cards (Zero Backdrop-Blur GPU Lag) */
 .glass-card {
-  background-color: rgba(18, 18, 21, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+  position: relative;
+  background-color: #0D0D10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 .glass-card-hover {
-  background-color: rgba(18, 18, 21, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 24px 48px -28px rgba(0, 0, 0, 0.9);
-  transition: transform 240ms var(--ease-luxury), border-color 240ms var(--ease-luxury), background-color 240ms var(--ease-luxury);
+  position: relative;
+  background-color: #0D0D10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 8px 32px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 240ms var(--ease-luxury),
+    border-color 240ms var(--ease-luxury),
+    background-color 240ms var(--ease-luxury),
+    box-shadow 240ms var(--ease-luxury);
+}
+
+.glass-card-editorial {
+  position: relative;
+  background-color: #0D0D10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 8px 32px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 350ms var(--ease-luxury),
+    border-color 280ms var(--ease-luxury),
+    background-color 280ms var(--ease-luxury),
+    box-shadow 280ms var(--ease-luxury);
+}
+
+.glass-pill {
+  background-color: #0D0D10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 6px 24px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 220ms var(--ease-luxury),
+    border-color 220ms var(--ease-luxury),
+    background-color 220ms var(--ease-luxury),
+    box-shadow 220ms var(--ease-luxury);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .glass-card-hover:hover {
-    border-color: rgba(16, 185, 129, 0.32);
-    background-color: rgba(22, 22, 26, 0.92);
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.2);
+    background-color: #131317;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+      0 14px 36px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-card-editorial:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.18);
+    background-color: #121216;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+      0 14px 36px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-pill:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.22);
+    background-color: #141419;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+      0 10px 26px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -102,21 +160,31 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090B;
+  background: #050505;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(16, 185, 129, 0.45);
+    background: rgba(255, 255, 255, 0.36);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .svg-drift-2d {
     animation: none !important;
+  }
+
+  .glass-card-hover:hover,
+  .glass-card-editorial:hover,
+  .glass-pill:hover {
+    transform: none !important;
   }
 }

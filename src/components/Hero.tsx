@@ -16,13 +16,13 @@ export function Hero({ onNavigate }: HeroProps) {
       id="overview"
       className="relative overflow-hidden border-b border-white/[0.06] py-20 sm:py-28 lg:py-32"
     >
-      {/* Subtle Top Ambient Radial Glow (lets canvas dot-matrix shine cleanly) */}
+      {/* Subtle Top Ambient Radial Glow (monochrome silver-white) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
           className="absolute -top-40 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full opacity-45"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.03) 45%, transparent 72%)',
+              'radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 72%)',
           }}
         />
       </div>
@@ -36,27 +36,27 @@ export function Hero({ onNavigate }: HeroProps) {
             transition={{ duration: 0.5, ease: EASE_LUXURY }}
             className="mb-7 inline-flex flex-wrap items-center gap-3"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1.5 text-xs font-medium text-[#10B981]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-[#F4F4F5]">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
               </span>
               {identity.statusText}
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs font-mono-code text-[#A1A1AA]">
-              <MapPin className="h-3.5 w-3.5 text-[#10B981]" />
+              <MapPin className="h-3.5 w-3.5 text-[#D4D4D8]" />
               {identity.location}
             </span>
           </motion.div>
 
           {/* Masked Line-by-Line Headline */}
-          <h1 className="mb-5 tracking-[-0.03em]">
+          <h1 className="mb-5">
             <span className="block overflow-hidden">
               <motion.span
                 initial={{ y: '100%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.06, ease: EASE_LUXURY }}
-                className="block text-4xl font-semibold text-[#F4F4F5] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]"
+                className="font-display block text-4xl font-bold tracking-[-0.035em] text-[#FFFFFF] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]"
               >
                 {identity.name}
               </motion.span>
@@ -66,7 +66,7 @@ export function Hero({ onNavigate }: HeroProps) {
                 initial={{ y: '100%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.16, ease: EASE_LUXURY }}
-                className="font-serif-italic mt-1 block text-3xl font-normal text-[#A1A1AA] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+                className="font-display mt-1.5 block text-3xl font-medium tracking-[-0.02em] text-[#9CA3AF] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
               >
                 {identity.roleTitle}
               </motion.span>
@@ -96,7 +96,7 @@ export function Hero({ onNavigate }: HeroProps) {
                 e.preventDefault();
                 onNavigate('projects');
               }}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#10B981] px-6 py-3 text-sm font-semibold text-[#09090B] transition-colors duration-200 hover:bg-[#34D399]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#FFFFFF] px-6 py-3 text-sm font-bold text-[#050505] transition-all duration-200 hover:bg-[#E4E4E7] hover:shadow-[0_0_24px_rgba(255,255,255,0.22)]"
             >
               <span>Explore Featured Systems</span>
               <ArrowRight className="h-4 w-4" />
@@ -107,7 +107,7 @@ export function Hero({ onNavigate }: HeroProps) {
               target="_blank"
               rel="noreferrer"
               ariaLabel="GitHub Profile"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/[0.08] bg-[#121215] px-5 py-3 text-sm font-medium text-[#F4F4F5] transition-colors duration-200 hover:border-white/25"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-[#F4F4F5]"
             >
               <GitHubIcon className="h-4 w-4 text-[#A1A1AA]" />
               <span>GitHub</span>
@@ -118,7 +118,7 @@ export function Hero({ onNavigate }: HeroProps) {
               target="_blank"
               rel="noreferrer"
               ariaLabel="LinkedIn Profile"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] bg-[#121215] text-[#A1A1AA] transition-colors duration-200 hover:border-white/25 hover:text-[#F4F4F5]"
+              className="glass-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-[#A1A1AA] hover:text-[#F4F4F5]"
             >
               <LinkedInIcon className="h-4 w-4" />
             </MagneticButton>
@@ -126,7 +126,7 @@ export function Hero({ onNavigate }: HeroProps) {
             <MagneticButton
               href={`mailto:${identity.email}`}
               ariaLabel="Send Email"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] bg-[#121215] text-[#A1A1AA] transition-colors duration-200 hover:border-white/25 hover:text-[#F4F4F5]"
+              className="glass-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-[#A1A1AA] hover:text-[#F4F4F5]"
             >
               <Mail className="h-4 w-4" />
             </MagneticButton>
@@ -137,7 +137,7 @@ export function Hero({ onNavigate }: HeroProps) {
         <StaggerGroup className="grid max-w-4xl grid-cols-2 gap-3.5 sm:grid-cols-4">
           {metrics.map((metric) => (
             <StaggerItem key={metric.label}>
-              <div className="glass-card rounded-2xl p-4 sm:p-5">
+              <div className="glass-card-hover rounded-2xl p-4 sm:p-5">
                 <div className="font-mono-code text-2xl font-semibold tracking-tight text-[#F4F4F5]">
                   {metric.value}
                 </div>

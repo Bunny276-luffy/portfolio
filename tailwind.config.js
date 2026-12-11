@@ -7,19 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#09090B',
-        card: '#121215',
+        obsidian: '#050505',
+        card: '#0D0D10',
         offwhite: '#F4F4F5',
         slate: '#A1A1AA',
-        emerald: {
-          DEFAULT: '#10B981',
-          glow: 'rgba(16, 185, 129, 0.16)',
-        },
       },
       fontFamily: {
-        sans: ["'Inter Variable'", "system-ui", "-apple-system", "sans-serif"],
-        serif: ["'Instrument Serif'", "Georgia", "serif"],
-        mono: ["'Geist Mono Variable'", "monospace"],
+        display: ["'Plus Jakarta Sans'", "'Inter'", "'Inter Variable'", "system-ui", "sans-serif"],
+        sans: ["'Inter'", "'Inter Variable'", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["'JetBrains Mono'", "'Geist Mono Variable'", "ui-monospace", "monospace"],
       },
     },
   },

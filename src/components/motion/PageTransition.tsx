@@ -1,10 +1,7 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   motion,
-  AnimatePresence,
   useScroll,
-  useSpring,
-  useTransform,
   useReducedMotion,
 } from 'framer-motion';
 import { EASE_LUXURY } from './Reveal';
@@ -17,6 +14,7 @@ interface PageTransitionProps {
 interface SectionTransitionProps {
   children: ReactNode;
   isHero?: boolean;
+  direction?: 'left' | 'right';
   className?: string;
 }
 
@@ -30,7 +28,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: scrollYProgress }}
-      className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#10B981] shadow-[0_0_10px_rgba(16,185,129,0.5)]"
+      className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-white shadow-[0_0_10px_rgba(255,255,255,0.45)]"
     />
   );
 }
@@ -38,49 +36,25 @@ export function ScrollProgressBar() {
 export function SectionTransition({
   children,
   isHero = false,
+  direction = 'left',
   className = '',
 }: SectionTransitionProps) {
-  const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.4,
-  });
-
-  const opacity = useTransform(
-    smoothProgress,
-    isHero ? [0, 0.72, 1] : [0, 0.16, 0.84, 1],
-    isHero ? [1, 1, 0.25] : [0.15, 1, 1, 0.25]
-  );
-
-  const scale = useTransform(
-    smoothProgress,
-    isHero ? [0, 0.72, 1] : [0, 0.16, 0.84, 1],
-    isHero ? [1, 1, 0.95] : [0.94, 1, 1, 0.95]
-  );
-
-  const y = useTransform(
-    smoothProgress,
-    isHero ? [0, 0.72, 1] : [0, 0.16, 0.84, 1],
-    isHero ? [0, 0, -24] : [48, 0, 0, -24]
-  );
-
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || isHero) {
     return <div className={className}>{children}</div>;
   }
 
+  const initialX = direction === 'left' ? -72 : 72;
+
   return (
     <motion.div
-      ref={ref}
-      style={{ opacity, scale, y }}
-      className={`will-change-transform ${className}`}
+      initial={{ opacity: 0, x: initialX }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      style={{ willChange: 'transform, opacity' }}
+      className={className}
     >
       {children}
     </motion.div>
@@ -88,30 +62,34 @@ export function SectionTransition({
 }
 
 export function PageTransition({ children, wipeKey }: PageTransitionProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const [activeWipe, setActiveWipe] = useState(0);
+
+  useEffect(() => {
+    if (!prefersReducedMotion && wipeKey > 0) {
+      setActiveWipe(wipeKey);
+    }
+  }, [wipeKey, prefersReducedMotion]);
 
   return (
     <>
-      {/* Full-Screen 2D Dark-Emerald Editorial Shutter Sweep on Load & Navbar Jumps */}
-      <AnimatePresence mode="wait">
-        {!prefersReducedMotion && wipeKey > 0 && (
-          <motion.div
-            key={`emerald-shutter-${wipeKey}`}
-            aria-hidden="true"
-            initial={{ scaleY: 0, opacity: 0.96 }}
-            animate={{ scaleY: [0, 1, 0], opacity: [0.96, 0.98, 0] }}
-            transition={{
-              duration: 0.55,
-              times: [0, 0.44, 1],
-              ease: EASE_LUXURY,
-            }}
-            style={{ originY: 0 }}
-            className="pointer-events-none fixed inset-0 z-50 flex flex-col justify-end bg-gradient-to-b from-[#09090B]/95 via-[#071A13]/92 to-[#09090B]/95 backdrop-blur-md will-change-transform"
-          >
-            <div className="h-[1px] w-full bg-[#10B981] shadow-[0_0_20px_rgba(16,185,129,0.9)]" />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Horizontal Monochrome Curtain Slide on Navbar Clicks */}
+      {!prefersReducedMotion && activeWipe > 0 && (
+        <motion.div
+          key={`monochrome-curtain-${activeWipe}`}
+          aria-hidden="true"
+          initial={{ x: '-100%' }}
+          animate={{ x: ['-100%', '0%', '100%'] }}
+          transition={{
+            duration: 0.5,
+            times: [0, 0.45, 1],
+            ease: EASE_LUXURY,
+          }}
+          onAnimationComplete={() => setActiveWipe(0)}
+          style={{ willChange: 'transform' }}
+          className="pointer-events-none fixed inset-0 z-50 border-x border-white/85 bg-[#111114]"
+        />
+      )}
 
       {children}
     </>

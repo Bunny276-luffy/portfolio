@@ -16,7 +16,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <button
           type="button"
           onClick={() => onNavigate('overview')}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#121215] px-3.5 py-1.5 text-xs text-[#F4F4F5] transition-colors hover:border-[#10B981]/45 hover:text-[#10B981]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-[#0D0D10] px-3.5 py-1.5 text-xs text-[#F4F4F5] transition-colors hover:border-white/30 hover:text-white"
         >
           <span>Back to Top</span>
           <ArrowUp className="h-3.5 w-3.5" />

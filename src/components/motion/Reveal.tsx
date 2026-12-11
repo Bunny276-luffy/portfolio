@@ -8,15 +8,28 @@ interface RevealProps {
   className?: string;
   delay?: number;
   y?: number;
+  x?: number;
+  direction?: 'left' | 'right' | 'up';
 }
 
-export function Reveal({ children, className = '', delay = 0, y = 18 }: RevealProps) {
+export function Reveal({
+  children,
+  className = '',
+  delay = 0,
+  y = 14,
+  x,
+  direction = 'up',
+}: RevealProps) {
+  const initialX =
+    x !== undefined ? x : direction === 'left' ? -28 : direction === 'right' ? 28 : 0;
+  const initialY = direction === 'up' && x === undefined ? y : 0;
+
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay, ease: EASE_LUXURY }}
+      initial={{ opacity: 0, x: initialX, y: initialY }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, delay, ease: EASE_LUXURY }}
       className={className}
     >
       {children}

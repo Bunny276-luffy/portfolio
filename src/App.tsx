@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { PORTFOLIO, type ViewId } from './data/portfolio';
 import { AmbientField, PageTransition, SectionTransition } from './components/motion';
@@ -12,34 +11,8 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const lenisRef = useRef<Lenis | null>(null);
   const [activeSection, setActiveSection] = useState<ViewId>('overview');
-  const [wipeKey, setWipeKey] = useState(1);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
-
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
+  const [wipeKey, setWipeKey] = useState(0);
 
   // Automatically highlight the active section in Navbar via IntersectionObserver
   useEffect(() => {
@@ -81,16 +54,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (scrollTimerRef.current !== null) {
-        window.clearTimeout(scrollTimerRef.current);
-      }
-    };
-  }, []);
-
   const handleNavigate = useCallback((targetView: ViewId) => {
     const targetEl = document.getElementById(targetView);
     if (!targetEl) return;
@@ -98,57 +61,41 @@ export default function App() {
     setActiveSection(targetView);
     setWipeKey((k) => k + 1);
 
-    if (scrollTimerRef.current !== null) {
-      window.clearTimeout(scrollTimerRef.current);
-    }
-
-    const executeScroll = () => {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(targetEl, {
-          offset: -64,
-          duration: 0.95,
-        });
-      } else {
-        targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
-    };
-
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      executeScroll();
-    } else {
-      // Sync Lenis scroll jump with peak of the 0.55s 2D emerald shutter sweep
-      scrollTimerRef.current = window.setTimeout(executeScroll, 190);
-    }
+    const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 64);
+    window.scrollTo({
+      top,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative z-0 min-h-screen text-[#F4F4F5]">
-        {/* Interactive Canvas Magnetic Dot-Matrix & Click Ripple Field */}
+      <div className="relative z-0 min-h-screen overflow-x-hidden text-[#F4F4F5]">
+        {/* Monochrome Silver-White Dot-Matrix Field */}
         <AmbientField />
 
         <Navbar activeView={activeSection} onNavigate={handleNavigate} />
 
         <PageTransition wipeKey={wipeKey}>
-          <main>
+          <main className="overflow-x-hidden">
             <SectionTransition isHero>
               <Hero onNavigate={handleNavigate} />
             </SectionTransition>
 
-            <SectionTransition>
+            <SectionTransition direction="left">
               <TechStackBento />
             </SectionTransition>
 
-            <SectionTransition>
+            <SectionTransition direction="right">
               <ProjectsShowcase />
             </SectionTransition>
 
-            <SectionTransition>
+            <SectionTransition direction="left">
               <TimelineSection />
             </SectionTransition>
 
-            <SectionTransition>
+            <SectionTransition direction="right">
               <ContactSection />
             </SectionTransition>
           </main>

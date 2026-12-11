@@ -54,11 +54,11 @@ export function TechStackBento() {
     <section id="stack" className="border-b border-white/[0.06] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal className="mb-12 max-w-2xl">
-          <span className="font-mono-code text-xs uppercase tracking-[0.16em] text-[#10B981]">
+          <span className="font-mono-code text-xs uppercase tracking-[0.16em] text-[#D4D4D8]">
             Technical Stack
           </span>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
-            Tools, systems &amp; <span className="font-serif-italic font-normal text-[#A1A1AA]">CS foundations.</span>
+          <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-[#FFFFFF] sm:text-4xl">
+            Tools, systems &amp; <span className="text-[#9CA3AF]">CS foundations.</span>
           </h2>
         </Reveal>
 
@@ -69,7 +69,7 @@ export function TechStackBento() {
               group.id === 'languages' || group.id === 'aiml' ? 'md:col-span-3' : 'md:col-span-3';
             return (
               <StaggerItem key={group.id} className={colClass}>
-                <div className="glass-card h-full rounded-3xl p-6 sm:p-7">
+                <div className="glass-card-hover h-full rounded-3xl p-6 sm:p-7">
                   <div className="mb-5 flex items-baseline justify-between gap-2">
                     <div>
                       <h3 className="text-base font-semibold text-[#F4F4F5]">{group.title}</h3>
@@ -85,9 +85,9 @@ export function TechStackBento() {
                           key={skill.name}
                           whileHover={{ y: -3 }}
                           transition={{ duration: 0.2, ease: EASE_LUXURY }}
-                          className="group inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#09090B]/70 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] transition-colors duration-200 hover:border-[#10B981]/45"
+                          className="group inline-flex items-center gap-2 rounded-xl border border-white/[0.09] bg-[#050505] px-3.5 py-2 text-xs font-medium text-[#F4F4F5] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors duration-200 hover:border-white/25"
                         >
-                          <Icon className="h-3.5 w-3.5 text-[#A1A1AA] transition-colors duration-200 group-hover:text-[#10B981]" />
+                          <Icon className="h-3.5 w-3.5 text-[#A1A1AA] transition-colors duration-200 group-hover:text-white" />
                           <span>{skill.name}</span>
                         </motion.div>
                       );
@@ -101,9 +101,9 @@ export function TechStackBento() {
 
         {/* Core Computer Science Coursework */}
         <Reveal delay={0.1} className="mt-5">
-          <div className="glass-card rounded-3xl p-6 sm:p-7">
+          <div className="glass-card-hover rounded-3xl p-6 sm:p-7">
             <div className="mb-4 flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#10B981]" />
+              <BookOpen className="h-4 w-4 text-[#E4E4E7]" />
               <span className="font-mono-code text-xs uppercase tracking-[0.14em] text-[#A1A1AA]">
                 Core Computer Science Coursework
               </span>
@@ -112,7 +112,7 @@ export function TechStackBento() {
               {PORTFOLIO.coursework.map((course) => (
                 <span
                   key={course}
-                  className="rounded-full border border-white/[0.08] bg-[#09090B]/60 px-3.5 py-1.5 text-xs text-[#A1A1AA]"
+                  className="rounded-full border border-white/[0.09] bg-[#050505] px-3.5 py-1.5 text-xs text-[#A1A1AA] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
                 >
                   {course}
                 </span>

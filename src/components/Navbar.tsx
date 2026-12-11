@@ -18,7 +18,7 @@ export function Navbar({ activeView, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#09090B]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 w-full border-b border-white/[0.09] bg-[#050505]/95">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8">
         <a
           href="#overview"
@@ -28,7 +28,7 @@ export function Navbar({ activeView, onNavigate }: NavbarProps) {
           }}
           className="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F4F4F5]"
         >
-          <span className="h-2 w-2 rounded-full bg-[#10B981] transition-transform duration-200 group-hover:scale-125" />
+          <span className="h-2 w-2 rounded-full bg-white transition-transform duration-200 group-hover:scale-125" />
           <span>{PORTFOLIO.identity.name}</span>
         </a>
 
@@ -55,12 +55,12 @@ export function Navbar({ activeView, onNavigate }: NavbarProps) {
                     layoutId="navbar-active-underline"
                     transition={{ duration: 0.32, ease: EASE_LUXURY }}
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.65)]"
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-white shadow-[0_0_8px_rgba(255,255,255,0.55)]"
                   />
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-[#10B981]/75 transition-transform duration-300 ease-out group-hover:scale-x-100"
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-white/75 transition-transform duration-300 ease-out group-hover:scale-x-100"
                   />
                 )}
               </a>
@@ -77,8 +77,8 @@ export function Navbar({ activeView, onNavigate }: NavbarProps) {
             }}
             className={`hidden items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors duration-200 sm:inline-flex ${
               activeView === 'contact'
-                ? 'border-[#10B981]/50 bg-[#10B981]/10 text-[#10B981]'
-                : 'border-white/[0.10] bg-[#121215] text-[#F4F4F5] hover:border-[#10B981]/50 hover:text-[#10B981]'
+                ? 'border-white/40 bg-white/10 text-white'
+                : 'border-white/[0.09] bg-[#0D0D10] text-[#F4F4F5] hover:border-white/35 hover:text-white'
             }`}
           >
             Let&apos;s Connect
@@ -89,7 +89,7 @@ export function Navbar({ activeView, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#121215] text-[#F4F4F5] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.09] bg-[#0D0D10] text-[#F4F4F5] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -105,7 +105,7 @@ export function Navbar({ activeView, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: EASE_LUXURY }}
-            className="border-t border-white/[0.08] bg-[#09090B]/95 px-6 py-4 md:hidden"
+            className="border-t border-white/[0.09] bg-[#050505]/95 px-6 py-4 md:hidden"
           >
             <div className="flex flex-col gap-2">
               {PORTFOLIO.navLinks.map((link) => {
@@ -121,12 +121,12 @@ export function Navbar({ activeView, onNavigate }: NavbarProps) {
                     }}
                     className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#10B981]/10 text-[#10B981]'
+                        ? 'bg-white/10 text-white'
                         : 'text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#F4F4F5]'
                     }`}
                   >
                     <span>{link.label}</span>
-                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />}
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
                   </a>
                 );
               })}

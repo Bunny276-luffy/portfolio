@@ -24,11 +24,11 @@ export function TimelineSection() {
     <section id="timeline" className="border-b border-white/[0.06] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal className="mb-12 max-w-2xl">
-          <span className="font-mono-code text-xs uppercase tracking-[0.16em] text-[#10B981]">
+          <span className="font-mono-code text-xs uppercase tracking-[0.16em] text-[#D4D4D8]">
             Experience &amp; Education
           </span>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
-            Production work &amp; <span className="font-serif-italic font-normal text-[#A1A1AA]">academic timeline.</span>
+          <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-[#FFFFFF] sm:text-4xl">
+            Production work &amp; <span className="text-[#9CA3AF]">academic timeline.</span>
           </h2>
         </Reveal>
 
@@ -54,7 +54,7 @@ export function TimelineSection() {
               y1="0"
               x2="12"
               y2="1000"
-              stroke="#10B981"
+              stroke="#FFFFFF"
               strokeWidth="2"
               strokeLinecap="round"
               pathLength={prefersReducedMotion ? 1 : undefined}
@@ -74,8 +74,8 @@ export function TimelineSection() {
                     aria-hidden="true"
                     className={`absolute -left-8 top-7 flex h-6 w-6 items-center justify-center rounded-full border sm:-left-12 ${
                       isExperience
-                        ? 'border-[#10B981]/50 bg-[#09090B] text-[#10B981]'
-                        : 'border-white/20 bg-[#09090B] text-[#A1A1AA]'
+                        ? 'border-white/45 bg-[#050505] text-white'
+                        : 'border-white/20 bg-[#050505] text-[#A1A1AA]'
                     }`}
                   >
                     {isExperience ? (
@@ -90,7 +90,7 @@ export function TimelineSection() {
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5">
                           <h3 className="text-lg font-semibold text-[#F4F4F5]">{entry.title}</h3>
-                          <span className="rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-0.5 font-mono-code text-[10px] text-[#10B981]">
+                          <span className="rounded-full border border-white/20 bg-white/[0.06] px-2.5 py-0.5 font-mono-code text-[10px] text-[#F4F4F5]">
                             {entry.badge}
                           </span>
                         </div>
@@ -107,7 +107,7 @@ export function TimelineSection() {
                         {entry.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full border border-white/[0.08] bg-[#09090B]/75 px-2.5 py-0.5 font-mono-code text-[11px] text-[#A1A1AA]"
+                            className="rounded-full border border-white/[0.09] bg-[#050505] px-2.5 py-0.5 font-mono-code text-[11px] text-[#A1A1AA]"
                           >
                             {tag}
                           </span>
@@ -118,7 +118,7 @@ export function TimelineSection() {
                         type="button"
                         onClick={() => toggleEntry(entry.id)}
                         aria-expanded={isExpanded}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#09090B] px-3.5 py-1.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#10B981]/45 hover:text-[#10B981]"
+                        className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#F4F4F5] hover:text-white"
                       >
                         <span>{isExpanded ? 'Hide Details' : 'View Details'}</span>
                         <motion.span
@@ -146,7 +146,7 @@ export function TimelineSection() {
                                 key={bullet}
                                 className="flex items-start gap-2.5 text-xs leading-relaxed text-[#A1A1AA]"
                               >
-                                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#10B981]" />
+                                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-white/80" />
                                 <span>{bullet}</span>
                               </li>
                             ))}
@@ -165,8 +165,8 @@ export function TimelineSection() {
         <StaggerGroup className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {PORTFOLIO.credentials.map((cred) => (
             <StaggerItem key={cred.title}>
-              <div className="glass-card flex h-full items-start gap-3 rounded-2xl p-5">
-                <Award className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+              <div className="glass-card-hover flex h-full items-start gap-3 rounded-2xl p-5">
+                <Award className="mt-0.5 h-4 w-4 shrink-0 text-[#E4E4E7]" />
                 <div>
                   <h4 className="text-sm font-semibold text-[#F4F4F5]">{cred.title}</h4>
                   <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">{cred.detail}</p>

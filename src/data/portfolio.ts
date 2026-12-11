@@ -210,7 +210,7 @@ export const PORTFOLIO = {
       highlights: ['PyTorch U-Net', 'Monte Carlo Dropout', 'Multi-Modal MRI'],
       stack: ['Python', 'PyTorch', 'U-Net', 'OpenCV', 'CUDA'],
       github: 'https://github.com/Bunny276-luffy',
-      linkLabel: 'View Profile / Demo on Request',
+      linkLabel: 'View Repository',
       themeAccent: 'cyan',
       visualKind: 'neural',
     },
